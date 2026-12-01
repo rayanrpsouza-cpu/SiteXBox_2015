@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>loja</title>
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"crossorigin="anonymous">
+</head>
+
+
+<style>
+
+    header{ 
+        background-color: #252C25;
+        color: #78D61A;
+    }
+    
+    body{ background-color: #D6DCD5;}
+    
+    .navbar{ 
+        background-color: #78D61A;
+        
+    }
+
+
+    .navbar-collapse{ justify-content: center;}
+
+
+    .nav-link{ color: white; }
+
+    .bottom{
+        color: white;
+    }
+
+    .bottom:hover{
+        color: #78D61A ;
+    }
+
+    .tabela{
+        text-align: center;
+        border-collapse: separate;
+        border-spacing: 20px;
+    }
+    
+    .titulos{
+        text-align: center;
+        color: #252C25;   
+    }
+
+
+    .perguntas{
+        text-align: left;
+        background-color:  #252C25;
+        color: #78D61A;
+        border: 1px solid black;
+    }
+
+
+    .perguntas:hover{
+        background-color:  #1B201B;
+        color: #78D61A;
+    }
+
+
+    .perguntas-box{
+        text-align: left;
+        background-color:  #141814;
+        color: #78D61A;
+        border: 1px solid black;
+    }
+
+
+    a{ color: black;}
+    a:hover{ color: green;}
+    a:link{text-decoration: none;}
+
+</style>
+
+<body>
+
+<header >
+    <div class="w-75 mx-auto">
+        <div class="d-flex justify-content-between">
+            <a href="#" class="navbar-brand"><img src="https://logosmarcas.net/wp-content/uploads/2020/11/Xbox-Logo-2010-2013.png" height="70" alt="Xbox 360"></a>
+
+            <div class="d-flex flex-direction: row-reverse;">
+                <h6>join to XBOX LIVE - free</h6>
+                <img src="fotosxbox/fotoConvidado.png" height="80"> <!--trocar foto de perfil depois-->
+            </div>
+        </div>
+    </div>
+</header>
+
+<nav class="navbar navbar-primary navbar-expand-lg">
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav1" aria-controls="nav1">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div style="justify-content: center;" class=" collapse navbar-collapse" id="nav1">
+        
+        <ul class="navbar-nav">
+            <li class="nav-item ">
+                <a class="nav-link" href="rayan.html"><b>inicio</b></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="jogosMenu.html"><b>jogos</b></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="consolesMenu.html"><b>console</b></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="cadrastro.html"><b>cadastre-se!</b></a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+
+<h1 style="text-align: center;" class="mt-5">COMPRE CONSOLES NA XBOX!</h1><br><br><br><br><br>
+
+<div class="d-flex" style="margin-left: 180px">
+    <div class="col-2 ">
+
+        <h1>consoles (8)</h1>
+        <br><br>
+        <div id="accordion" class="mb-0" >
+            <button class="perguntas btn btn-link p-3 w-100" data-toggle="collapse" data-target="#collapse1">
+                <h6>filtro</h6>
+            </button>
+            <div id="collapse1" class="collapse" data-parent="#accordion">
+                <div class="card-body perguntas-box">
+                    <form name="cadastro" method="post" action="#">                   
+                        <input type="radio" name="console"> em destaque <br>
+                        <input type="radio" name="console"> mais recente <br>
+                        <input type="radio" name="console"> preço: maior-menor <br>
+                        <input type="radio" name="console"> preço: menor-maior <br>
+                        <input type="radio" name="console"> em desconto <br>
+                    </form>
+                </div>
+            </div><br>
+            <button class="perguntas btn btn-link p-3 w-100" data-toggle="collapse" data-target="#collapse2">
+                <h6>consoles</h6>
+            </button>
+            <div id="collapse2" class="collapse" data-parent="#accordion"> 
+                <div class="card-body perguntas-box">     
+                    <input type="checkbox" name="console"> XBOX 360 </input><br>
+                    <input type="checkbox" name="console"> XBOX one <br>
+                </div>
+            </div>
+            <h4 class="mt-5">pesquisa refinada </h4>
+            <button class="perguntas btn btn-link p-3 w-100" data-toggle="collapse" data-target="#collapse3">
+                <h6>recursos</h6>
+            </button>
+            <div id="collapse3" class="collapse" data-parent="#accordion">
+                <div class="card-body perguntas-box">               
+                    <input type="checkbox" name="console"> disco <br>
+                    <input type="checkbox" name="console"> digital <br>
+                    <input type="checkbox" name="console"> versão limitada/colecionador<br>             
+                </div>
+            </div>
+            <button class="perguntas btn btn-link p-3 w-100" data-toggle="collapse" data-target="#collapse4">
+                <h6>armazenamento</h6>
+            </button>
+            <div id="collapse4" class="collapse" data-parent="#accordion">
+                <div class="card-body perguntas-box">  
+                    <input type="checkbox" name="console"> teste <br>
+                    <input type="checkbox" name="console"> teste <br>
+                    <input type="checkbox" name="console"> teste <br>                
+                </div>
+            </div>
+        </div>
+    </div>  
+
+    <table class="tabela mx-auto">
+        <thead>
+            <tr>
+                <td>
+                    <a href="paginas_consoles_xbox/xbox_360_fat_white.html"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a8/Xbox-360-Pro-wController.png?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original" height="300"><h4 class="mt-4 mb-5">xbox 360 (white version)</h4></a>
+                </td>
+                <td>
+                    <a href="paginas_consoles_xbox/xbox_360_slim_black.html"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1a/Xbox-360S-Console-Set.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" height="300"><h4 class="mt-4  mb-5">xbox 360 (black version)</h4></a>
+                </td>
+                <td>
+                    <a href="paginas_consoles_xbox/xbox_one_fat_black.html"><img src="https://t.ctcdn.com.br/ycLqQthzCtR40HxjstTWwChIDwE=/fit-in/600x600/filters:fill(transparent):watermark(wm/prd.png,-32p,center,1,none,15)/i413568.png" height="300"><h4 class="mt-4  mb-5">xbox one (black version)</h4></a>
+                </td>
+                <td>
+                    <a href="paginas_consoles_xbox/xbox_one_s_white.html"><img src="https://www.pngkey.com/png/full/130-1302923_xbox-one-s-png-xbox-one-s-pre.png" height="300"><h4 class="mt-4 mb-5">xbox one (white version)</h4></a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="paginas_consoles_xbox/xbox_360_slim_mw3.html"><img src="https://gamestationx-media.s3.eu-north-1.amazonaws.com/wp-content/uploads/2021/07/13210835/CONSOLA-XBOX-360-CALL-OF-DUTY-MODERN-WARFARE-3-LIMITED-EDITION.png" height="300"><h4 class="mt-4 mb-5">xbox 360 call of dulty collection (limited)</h4></a>
+                </td>
+                <td>
+                    <a href="paginas_consoles_xbox/xbox_360_slim_mw3.html"><img src="https://xonebrand.com/cdn/shop/files/12_4a0f035b-8b11-41aa-9221-d4de9c57931a.png?v=1770734943" height="300"><h4 class="mt-4 mb-5">xbox 360 gears of war white (limited)</h4></a>
+                </td>
+                <td>
+                    <a href="paginas_consoles_xbox/xbox_360_slim_gears_of_war.html"><img src="https://preview.redd.it/hot-take-this-is-the-best-special-edition-xbox-ever-made-v0-4x4n5uf6lb4h1.png?width=850&format=png&auto=webp&s=e51962f67efabebb8f5b7f3568a3a633cfafb298" height="300"><h4 class="mt-4 mb-5">xbox 360 (white version)</h4></a>
+                </td>
+                <td>
+                    <a href="paginas_consoles_xbox/xbox_one_s_minecraft.html"><img src="https://retromagaz.com/uploads/products/2a/e0/site_list_fs079lem4_c0b6fea5.png" height="300"><h4 class="mt-4 mb-5">xbox 360 (white version)</h4></a>
+                </td>
+            </tr>
+        </thead>
+    </table>
+</div>
+
+<br><br><br><br><br><br><br>
+<a href="https://www.youtube.com/watch?v=QkkoHAzjnUs" class="d-flex justify-content-center"><img src="https://t2.tudocdn.net/615108?w=1920" height="900" width="1700"></img></a>
+
+<br><br><br><br><br>
+<div style="text-align: center" class="d-flex justify-content-center">
+
+
+    <div class="d-flex justify-content-between w-75">
+        <a class="ml-5  mr-5" href="jogosMenu.html"><img src="https://cdn-icons-png.flaticon.com/512/141/141295.png" height="100" width="100">
+            <h2 class="mt-4">JOGOS</h2>
+        </a>
+
+        <a class="ml-5 mr-5" href="cadrastro.html"><img src="https://cdn-icons-png.flaticon.com/512/1/1321.png" height="100" width="100">
+            <h2 class="mt-4">XBOX GAMEPASS</h2>
+        </a>
+
+        <a class="ml-5 mr-5" href="consolesMenu.html"><img src="https://cdn-icons-png.flaticon.com/512/483/483031.png" height="100" width="100">
+            <h2 class="mt-4">ACESSÓRIOS</h2>
+        </a>
+
+        <a class="ml-5" href="cadrastro.html"><img src="https://marketplace.canva.com/Dz63E/MAF4KJDz63E/1/tl/canva-%C3%ADcone-do-usu%C3%A1rio-MAF4KJDz63E.png" height="100" width="100">
+            <h2 class="mt-4">CADASTRE-SE!</h2>
+        </a>
+    </div>
+</div>
+<br><br><br><br><br>
+
+<div class="w-100 bg-dark" style="color:white">
+    <div class="row"><!--por alguma razão o m não está funcionando...-->
+        <div class="ml-5 mr-5 mt-4">
+            <h6><b>Navegue</b></h6>
+            <a class="small bottom" href="https://www.xbox.com/pt-BR/consoles?xr=footnav">XBOX consoles</a><br>
+            <a class="small bottom" href="https://www.xbox.com/pt-BR/games?xr=footnav">Jogos XBOX</a><br>
+            <a class="small bottom" href="https://www.xbox.com/pt-BR/xbox-game-pass?xr=footnav">XBOX Game Pass</a><br>
+            <a class="small bottom" href="https://www.xbox.com/pt-BR/accessories?xr=footnav">Acessórios do XBOX</a><br>
+        </div>
+        <div class="mr-5 ml-5 mt-4">
+            <h6><b>Recursos</b></h6>
+            <a class="small bottom" href="https://news.xbox.com/pt-br/?xr=footnav">Notícias do XBOX</a><br>
+            <a class="small bottom" href="https://support.xbox.com/pt-BR/?xr=footnav">Suporte do XBOX</a><br>
+            <a class="small bottom" href="https://feedbackportal.microsoft.com/feedback/forum/fcafaf3d-8949-f111-bec7-0022482aa91b?xr=footnav">Feedback</a><br>
+            <a class="small bottom" href="Padrões da Comunidade">Padrões da Comunidade</a><br>
+            <a class="small bottom" href="https://support.xbox.com/pt-BR/help/family-online-safety/online-safety/photosensitive-seizure-warning?xr=footnav">Aviso de potenciais convulsões<br> por fotossensibilidade</a><br>
+        </div>
+        <div class="mr-5 ml-5 mt-4">
+            <h6><b>Microsoft Store</b></h6>
+            <a class="small bottom" href="https://account.microsoft.com/account?xr=footnav&silentSignInAttempt=1&ru=https%3A%2F%2Faccount.microsoft.com%2F%3Fxr%3Dfootnav%26silentSignInAttempt%3D1&destrt=home.landing&pageName=Account">Conta Microsoft</a><br>
+            <a class="small bottom" href="https://support.microsoft.com/pt-br/accounts-billing/payment-billing-and-the-microsoft-store-app-help?xr=footnav">Suporte da Microsoft Store</a><br>
+            <a class="small bottom" href="https://support.microsoft.com/pt-br/accounts-billing/subscriptions/get-a-refund-for-apps-and-games-purchased-from-microsoft-store?xr=footnav">Devoluções</a><br>
+            <a class="small bottom" href="https://www.youtube.com/watch?v=xvFZjo5PgG0">Rastreamento de pedidos</a><br>
+        </div>
+        <div class="mr-5 ml-5 mt-4">
+            <h6><b>Para desenvolvedores</b></h6>
+            <a class="small bottom" href="https://developer.microsoft.com/pt-br/games/partner">jogos</a><br>
+        </div>
+    </div><br><br>
+
+    <div class="row">
+        <div>
+            <a class="ml-5 mr-5 mb-auto"><img src="https://freepngimg.com/save/28374-microsoft-logo-transparent/2096x771" height="60" width="130"></a>
+        </div>
+        <div>
+            <a href="https://www.xbox.com/pt-BR/Shell/ChangeLocale" class="d-block mt-3 mr-4 bottom small"><img src="https://uxwing.com/wp-content/themes/uxwing/download/location-travel-map/world-globe-white-icon.png" height="20" width="20"> português brasil</a>
+        </div>
+        <div>
+            <a href="https://account.microsoft.com/privacy/third-party-ads?scrolltonewtoggle=true" class="d-block mt-3 mr-4 bottom small"><img src="https://www.cylab.cmu.edu/_files/images/news/2023/0410-hd-privacy-choices-icon.png" height="20" width="40"> Suas opções de privacidade</a>
+        </div>
+        <div>
+            <a href="https://www.microsoft.com/pt-br/privacy/microsoft-consumer-health-data-privacy-policy" class="d-block mt-3 bottom small"> Privacidade dos Dados de Saúde do Consumidor</a>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end row">
+        <div class="d-block mr-3">
+            <a href="https://support.microsoft.com/pt-br/contactus" class="d-block mr-auto bottom small"> Entre em contato com a Microsoft</a>
+        </div>
+        <div class="d-block mr-3">
+            <a href="https://www.microsoft.com/pt-br/privacy/privacystatement" class="d-block mr-auto bottom small"> Privacidade e Cookies</a>
+        </div>
+        <div class="d-block mr-3">
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" class="d-block mr-auto bottom small"> Gerenciar cookies</a>
+        </div>
+        <div class="d-block mr-3">
+            <a href="https://www.microsoft.com/pt-br/legal/compliance" class="d-block mr-auto bottom small">Ética e Compliance</a>
+        </div>
+        <div class="d-block mr-3">
+            <a href="https://www.microsoft.com/en-us/legal/terms-of-use" class="d-block mr-auto bottom small"> Nota Legal</a>
+        </div>
+        <div class="d-block mr-3">
+            <a href="https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks" class="d-block mr-auto bottom small"> Marcas</a>
+        </div>
+        <div class="d-block mr-3">
+            <a href="https://www.xbox.com/pt-BR/legal/legal-notices" class="d-block mr-auto bottom small"> Privacidade dos Dados de Saúde do Consumidor</a>
+        </div>
+                <div class="d-block mr-3">
+            <a href="https://account.microsoft.com/privacy/ad-settings/signedout?silentSignInAttempt=1&ru=https%3A%2F%2Faccount.microsoft.com%2Fprivacy%2Fad-settings%3FsilentSignInAttempt%3D1" class="d-block mr-auto bottom small"> Avisos de terceiros</a>
+        </div>
+        <div class="d-block mr-5">
+            <p class="d-block mr-auto small"> © Microsoft 2026</p>
+        </div>
+    </div>
+    <div class="row"><!--tive que colocar o row dentro do p porque por alguma razão sem ele não funciona-->
+        <p class="small mt-3 mb-2 mr-3 ml-4">Microsoft do Brasil Importação e Comércio de Software e Vídeo Games Ltda., com sede na cidade de São Paulo, Estado de São Paulo, na Avenida Presidente Juscelino Kubitschek, nº 1.909, conjunto 181, localizado no 18º andar da Torre Sul SP Corporate Towers, Vila Nova Conceição, CEP 04543-907, inscrita no CNPJ sob o nº 04.712.500/0001-07.</p>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+
+
+</body>
+</html>

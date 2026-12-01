@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>loja</title>
+
+
+    <!-- Bootstrap CSS -->
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+ <!-- jQuery -->
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<style>
+    .formulario{
+        background-image: linear-gradient(rgba(37, 44, 37, 0.9), rgba(120, 214, 26, .8)),url('https://static.vecteezy.com/system/resources/previews/057/175/239/non_2x/dynamic-black-gradient-with-flowing-dot-particles-creating-flowing-dot-particles-wave-halftone-black-gradient-smooth-curve-shape-isolated-on-transparent-background-in-concept-of-technology-free-png.png');
+        min-height: 100vh;
+        color: white;
+    }
+
+
+    .bt{
+        background-color:  #252C25;
+        color: #78D61A;
+    }
+    
+</style>
+
+<body class="formulario">
+
+<h1 class="text-center mt-5 mb-5">junte-se ao XBOX LIVE!</h1> 
+
+<div> <!--mensagems-->
+    <div id="msgErro" class="alert alert-danger d-none"></div>
+    <div id="msgSucesso" class="success alert-danger d-none"></div>
+</div>
+
+
+<form id="formCadrastro" class="mx-auto">
+    <div class="mx-auto w-50">
+        <div class="mb-3 ">
+            <label for="nome" class="form-label">nome</label>
+            <input type="text" class="form-control p-2" placeholder="usuario da silvia / usuario dos santos" id="nome">
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">email</label>
+            <input type="email" class="form-control p-2" placeholder="usuario@gmail/hotmail.com" id="email">
+        </div>
+        <div class="mb-3">
+            <label for="CPF" class="form-label">CPF</label>
+            <input type="tel" class="form-control p-2" placeholder="000.000.000-00" minlength="11" maxlength="14" id="CPF">
+        </div>
+        <div class="mb-3">
+            <label for="telefone" class="form-label">numero do telefone</label>
+            <input type="tel" class="form-control p-2" placeholder="(00) 00000-0000" minlength="9" maxlength="9" id="telefone">
+        </div>
+        <div class="mb-5">
+            <label for="mensg" class="form-label">mensagem</label>
+            <input type="text" class="form-control p-2" placeholder="escreva algo! (opcional)" id="mensg">
+        </div>
+        <button type="submit" class="btn bt w-100 mb-3 p-2">enviar</button>
+    </div>        
+</form>
+
+
+<div id="formCompleto" class="d-none text-center">
+    <div id="msgSucesso" class="alert alert-success d-none"></div>
+    <img src="https://i.pinimg.com/236x/89/42/9b/89429bb21e3f1b05856d075260e6ae45.jpg" class="mb-4">
+</div>
+
+<script>
+$(document).ready(function () {
+    $("#formCadrastro").on("submit", function (e) { 
+        e.preventDefault();
+            
+        let nome = $("#nome").val().trim();
+        let email = $("#email").val().trim();
+        let cpf = $("#CPF").val().trim();
+        let telefone = $("#telefone").val().trim();
+        let mensagem = $("#mensg").val().trim();
+
+        if(nome === "" || email === "" || cpf === "" || telefone === "")
+        {
+                
+            $("#msgErro").text("preencha todos os campos! verifique se tem algum em branco").removeClass("d-none");
+            $("#msgSucesso").addClass("d-none");
+            $("#nome, #email, #CPF, #telefone").addClass("border border-warning");
+            return;
+
+        }else
+        {
+            //calculo para o primeiro verificador do cpf
+            var cd10 = [];
+            var rcd10 = 0;
+            var rcd11 = 0;
+            var x = 0;
+            for (var i = 0; i < cpf.length; i++)
+            {
+                //o isNaN significa "is not a number" usado normalmente para verificar se não é um numero (obvio)
+                //o cpf[i] e o charAt eles tem a mesma função de pegar uma certa letra no texto, a unica diferença é a escrita
+                // o x está sendo usado para caso o cpf tenho letra o campo do cd10 não fique vazio
+                if(!isNaN(cpf[i]))
+                {
+                    cd10[x] = parseInt(cpf.charAt(i));
+                    x++;
+                }
+            }
+            x = 0;
+            for (var i = 10; i >= 0; i--)
+            {
+                rcd10 += cd10[x] * i;
+                x++;
+                if(x == 9)
+                {
+                    rcd10 %= 11;
+                    rcd10 = 11 - rcd10;
+                    break;
+                }
+            }
+            if(rcd10 == 10 || rcd10 == 11)
+            {
+                if(cd10[9] != 0)
+                {
+                    $("#msgErro").text("O seu cpf é invalido").removeClass("d-none");
+                    $("#CPF").addClass("is-invalid");
+                    return;
+                }
+            }else
+            {
+                if(cd10[9] != rcd10)
+                {
+                $("#msgErro").text("O seu cpf é invalido").removeClass("d-none");    
+                $("#CPF").addClass("is-invalid");
+                return;
+                }
+            }
+            //calculo para a segunda verificação
+            x = 0;
+            rcd10 = 0;
+            for (var i = 11; i >= 0; i--)
+            {
+                rcd10 += cd10[x] * i;
+                x++;
+                if(x == 10)
+                {
+                    rcd10 %= 11;
+                    rcd10 = 11 - rcd10;
+                    break;
+                }
+            }
+            if(rcd10 == 10 || rcd10 == 11)
+            {
+                if(cd10[10] != 0)
+                {
+                    $("#msgErro").text("O seu cpf é invalido").removeClass("d-none");
+                    $("#CPF").addClass("is-invalid");
+                    return;
+                }    
+            }else
+            {
+                if(cd10[10] != rcd10)
+                {
+                    $("#msgErro").text("O seu cpf é invalido").removeClass("d-none");    
+                    $("#CPF").addClass("is-invalid");
+                    return;
+                }   
+            }
+        }
+
+        var cdtele = [];
+        var x = 0;
+    
+        for (var i = 0; i < telefone.length; i++)
+        {
+            //o isNaN significa "is not a number" usado normalmente para verificar se não é um numero (obvio)
+            //o [i] e o charAt eles tem a mesma função de pegar uma certa letra no texto, a unica diferença é a escrita
+            if(!isNaN(telefone[i]))
+            {
+                cdtele[x] = parseInt(telefone.charAt(i));
+                x++;
+            }
+        }
+        
+            //verificação de telefone
+        if(cdtele[0] != 9)
+        {
+            $("#msgErro").text("O seu telefone é invalido").removeClass("d-none");
+            $("#telefone").addClass("is-invalid");
+            return;
+        } else if (cdtele[1] != 6 && cdtele[1] != 7 && cdtele[1] != 8 && cdtele[1] != 9)
+        {
+            $("#msgErro").text("numero telefone invalido ou antigo").removeClass("d-none");
+            $("#telefone").addClass("is-invalid");
+            return;
+        }
+        
+        if (!email.includes("@") || !email.includes(".com"))
+        {
+            $("#msgErro").text("coloque um email que tenha @ e .com").removeClass("d-none");
+            $("#msgSucesso").addClass("d-none");
+            $("#email").addClass("is-invalid");
+            return;
+
+        }else if(cpf[10] === "0") // possivel mudança
+        {
+            $("#msgErro").text("O seu cpf é invalido").removeClass("d-none");
+            $("#CPF").addClass("is-invalid");
+            return;
+        }else
+        {
+            $("#msgSucesso").text("Cadastro realizado com sucesso! Bem-vindo, "+ nome + ".").removeClass("d-none");
+            $("#msgErro").addClass("d-none");
+            $("#nome, #email, #CPF, #telefone").addClass("is-valid");
+        }
+    });
+});
+</script>
+
+
+</body>
+</html>
